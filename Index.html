@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ประกาศรับสมัครงาน LNC - Learning & Nurturing Center</title>
+    <meta name="description" content="LNC กำลังรับสมัครครูสอนพิเศษประจำ ตำแหน่งครูคณิตศาสตร์ ครูภาษาอังกฤษ และครูชีววิทยา เงินเดือน 17,000-25,000 บาท">
+    <meta name="keywords" content="สมัครงาน, ครูสอนพิเศษ, LNC, คณิตศาสตร์, ภาษาอังกฤษ, ชีววิทยา">
+    <meta name="author" content="LNC - Learning & Nurturing Center">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="ประกาศรับสมัครงาน LNC - ครูสอนพิเศษประจำ">
+    <meta property="og:description" content="เข้าร่วมทีมการศึกษาที่ยอดเยี่ยมของเรา เงินเดือน 17,000-25,000 บาท">
+    <meta property="og:type" content="website">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Styles -->
+    <style>
+        /* Google Fonts Import */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+Thai:wght@400;700&display=swap');
+        
+        /* Base Styles */
+        body {
+            font-family: 'Noto Sans Thai', 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        /* Main Container */
+        .container-bg {
+            background: #fff;
+            max-width: 1080px;
+            min-height: 1350px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Interactive Cards */
+        .floating-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .floating-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1000;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+        
+        /* Gradient Text Effect */
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Apply Button Styles */
+        .apply-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .apply-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container-bg {
+                min-height: auto;
+                margin: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="flex justify-center items-center min-h-screen p-4">
+
+    <!-- Main Container -->
+    <div class="container-bg relative w-full max-w-[1080px] rounded-3xl overflow-hidden shadow-2xl flex flex-col items-center p-8">
+        
+        <!-- Header Section -->
+        <div class="w-full flex justify-between items-start mb-8 pt-4">
+            <!-- Logo -->
+            <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white font-bold text-2xl shadow-lg">
+                LNC
+            </div>
+            <!-- Date -->
+            <div class="text-right text-gray-500">
+                <p class="text-sm">วันที่ประกาศ</p>
+                <p class="font-semibold" id="current-date"></p>
+            </div>
+        </div>
+        
+        <!-- Main Headline -->
+        <div class="w-full text-center mb-12">
+            <h1 class="text-5xl font-bold gradient-text leading-tight mb-4">📢 LNC กำลังรับสมัครครูสอนพิเศษประจำ</h1>
+            <p class="text-xl text-gray-600">เข้าร่วมทีมการศึกษาที่ยอดเยี่ยมของเรา</p>
+        </div>
+        
+        <!-- Positions/Cards Section -->
+        <div class="w-full grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            
+            <!-- Card 1: Math -->
+            <div class="floating-card flex flex-col items-center p-8 bg-white rounded-2xl shadow-lg border border-gray-100" onclick="showJobDetails('math')">
+                <span class="text-6xl mb-4">📐</span>
+                <h3 class="text-2xl font-semibold text-gray-700 mb-2">ครูคณิตศาสตร์</h3>
+                <p class="text-5xl font-extrabold text-blue-600 mb-2">3</p>
+                <p class="text-gray-500">ตำแหน่ง</p>
+                <div class="mt-4 px-4 py-2 bg-blue-50 rounded-full">
+                    <span class="text-blue-600 text-sm font-medium">คลิกดูรายละเอียด</span>
+                </div>
+            </div>
+            
+            <!-- Card 2: English -->
+            <div class="floating-card flex flex-col items-center p-8 bg-white rounded-2xl shadow-lg border border-gray-100" onclick="showJobDetails('english')">
+                <span class="text-6xl mb-4">📝</span>
+                <h3 class="text-2xl font-semibold text-gray-700 mb-2">ครูภาษาอังกฤษ</h3>
+                <p class="text-5xl font-extrabold text-blue-600 mb-2">3</p>
+                <p class="text-gray-500">ตำแหน่ง</p>
+                <div class="mt-4 px-4 py-2 bg-blue-50 rounded-full">
+                    <span class="text-blue-600 text-sm font-medium">คลิกดูรายละเอียด</span>
+                </div>
+            </div>
+
+            <!-- Card 3: Biology -->
+            <div class="floating-card flex flex-col items-center p-8 bg-white rounded-2xl shadow-lg border border-gray-100" onclick="showJobDetails('biology')">
+                <span class="text-6xl mb-4">🧬</span>
+                <h3 class="text-2xl font-semibold text-gray-700 mb-2">ครูชีววิทยา</h3>
+                <p class="text-5xl font-extrabold text-blue-600 mb-2">1</p>
+                <p class="text-gray-500">ตำแหน่ง</p>
+                <div class="mt-4 px-4 py-2 bg-blue-50 rounded-full">
+                    <span class="text-blue-600 text-sm font-medium">คลิกดูรายละเอียด</span>
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- Job Details Section -->
+        <div class="w-full mb-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">📚 รายละเอียดงานทั่วไป</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-gradient-to-br from-blue-50 to-purple-50 p-6 rounded-2xl">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">💰 เงินเดือนและสวัสดิการ</h3>
+                    <ul class="list-none space-y-3 text-gray-700">
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-3 text-xl">✔</span>
+                            <span>เงินเดือน 17,000 – 25,000 บาท</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-3 text-xl">✔</span>
+                            <span>โบนัสตามผลงาน</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-3 text-xl">✔</span>
+                            <span>ประกันสังคม</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-green-500 mr-3 text-xl">✔</span>
+                            <span>วันหยุดตามประเพณี</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-2xl">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">⏰ เวลาทำงาน</h3>
+                    <ul class="list-none space-y-3 text-gray-700">
+                        <li class="flex items-start">
+                            <span class="text-purple-500 mr-3 text-xl">📅</span>
+                            <span>จันทร์ - ศุกร์</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-purple-500 mr-3 text-xl">🕐</span>
+                            <span>13:00 - 21:00 น.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-purple-500 mr-3 text-xl">📍</span>
+                            <span>สาขาต่างๆ ในกรุงเทพฯ</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-purple-500 mr-3 text-xl">🚗</span>
+                            <span>มีรถรับส่งพนักงาน</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Contact Section -->
+        <div class="w-full text-center mb-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">📞 สมัครงานและติดต่อสอบถาม</h2>
+            <div class="bg-gradient-to-r from-blue-500 to-purple-600 p-8 rounded-2xl text-white">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-3">📱 โทรศัพท์</h3>
+                        <p class="text-2xl font-bold">090-895-9699</p>
+                        <p class="text-sm opacity-90">เวลา 9:00 - 18:00 น.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-3">📧 อีเมล</h3>
+                        <p class="text-xl font-bold">janthanee_pen@hotmail.com</p>
+                        <p class="text-sm opacity-90">ตอบกลับภายใน 24 ชม.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Apply Button -->
+        <div class="w-full text-center">
+            <button class="apply-btn text-white px-12 py-4 rounded-full text-xl font-bold shadow-lg" onclick="showApplicationForm()">
+                🚀 สมัครงานออนไลน์
+            </button>
+        </div>
+        
+    </div>
+
+    <!-- Job Details Modal -->
+    <div id="jobModal" class="modal modal-overlay items-center justify-center">
+        <div class="bg-white rounded-2xl p-8 max-w-2xl w-full mx-4 max-h-[80vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h2 id="modalTitle" class="text-2xl font-bold text-gray-800"></h2>
+                <button onclick="closeModal('jobModal')" class="text-gray-500 hover:text-gray-700 text-3xl">&times;</button>
+            </div>
+            <div id="modalContent" class="text-gray-700"></div>
+            <div class="mt-6 text-center">
+                <button class="apply-btn text-white px-8 py-3 rounded-full font-semibold" onclick="showApplicationForm()">
+                    สมัครตำแหน่งนี้
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Form Modal -->
+    <div id="applicationModal" class="modal modal-overlay items-center justify-center">
+        <div class="bg-white rounded-2xl p-8 max-w-2xl w-full mx-4 max-h-[80vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">📝 ใบสมัครงาน</h2>
+                <button onclick="closeModal('applicationModal')" class="text-gray-500 hover:text-gray-700 text-3xl">&times;</button>
+            </div>
+            <form id="applicationForm" class="space-y-4">
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2">ชื่อ-นามสกุล *</label>
+                    <input type="text" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2">เบอร์โทรศัพท์ *</label>
+                    <input type="tel" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2">อีเมล *</label>
+                    <input type="email" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2">ตำแหน่งที่สนใจ *</label>
+                    <select required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option value="">เลือกตำแหน่ง</option>
+                        <option value="math">ครูคณิตศาสตร์</option>
+                        <option value="english">ครูภาษาอังกฤษ</option>
+                        <option value="biology">ครูชีววิทยา</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2">ประสบการณ์การสอน</label>
+                    <textarea class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent h-24" placeholder="บอกเล่าประสบการณ์การสอนของคุณ..."></textarea>
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-2">แนบไฟล์ Resume/CV *</label>
+                    <div class="relative">
+                        <input type="file" id="resumeFile" accept=".pdf,.doc,.docx" required class="hidden" onchange="handleFileSelect(this)">
+                        <label for="resumeFile" class="w-full p-3 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:border-blue-500 transition-colors flex flex-col items-center justify-center min-h-[100px] bg-gray-50 hover:bg-blue-50">
+                            <div id="fileUploadContent" class="text-center">
+                                <span class="text-4xl mb-2 block">📎</span>
+                                <span class="text-gray-600 font-medium">คลิกเพื่อเลือกไฟล์ Resume</span>
+                                <span class="text-sm text-gray-500 block mt-1">รองรับ PDF, DOC, DOCX (ขนาดไม่เกิน 5MB)</span>
+                            </div>
+                        </label>
+                        <div id="fileInfo" class="hidden mt-2 p-2 bg-green-50 border border-green-200 rounded-lg">
+                            <div class="flex items-center text-green-700">
+                                <span class="text-green-500 mr-2">✓</span>
+                                <span id="fileName" class="font-medium"></span>
+                                <button type="button" onclick="removeFile()" class="ml-auto text-red-500 hover:text-red-700">
+                                    <span class="text-lg">&times;</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center pt-4">
+                    <button type="submit" class="apply-btn text-white px-8 py-3 rounded-full font-semibold">
+                        ส่งใบสมัคร
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Custom Alert/Message Modal -->
+    <div id="messageModal" class="modal modal-overlay items-center justify-center">
+        <div class="bg-white rounded-2xl p-6 max-w-sm w-full mx-4 text-center shadow-lg">
+            <div id="messageIcon" class="text-4xl mb-4"></div>
+            <p id="messageText" class="text-gray-700 font-medium mb-4"></p>
+            <button onclick="closeModal('messageModal')" class="bg-blue-500 text-white font-semibold py-2 px-6 rounded-full hover:bg-blue-600 transition-colors">
+                ตกลง
+            </button>
+        </div>
+    </div>
+    
+    <script>
+        // Set current date
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('th-TH');
+        
+        // Job details data
+        const jobDetails = {
+            math: {
+                title: '📐 ครูคณิตศาสตร์',
+                content: `
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="text-lg font-semibold text-blue-600 mb-2">คุณสมบัติที่ต้องการ:</h3>
+                            <ul class="list-disc list-inside space-y-1 text-gray-700">
+                                <li>จบปริญญาตรี สาขาคณิตศาสตร์ หรือสาขาที่เกี่ยวข้อง</li>
+                                <li>มีประสบการณ์สอนคณิตศาสตร์ระดับมัธยม</li>
+                                <li>สามารถสอนได้ทุกระดับชั้น ม.1-ม.6</li>
+                                <li>มีใจรักในการสอนและอดทน</li>
+                                <li>สื่อสารได้ดี มีบุคลิกภาพดี</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-blue-600 mb-2">หน้าที่ความรับผิดชอบ:</h3>
+                            <ul class="list-disc list-inside space-y-1 text-gray-700">
+                                <li>สอนคณิตศาสตร์ให้กับนักเรียนระดับมัธยม</li>
+                                <li>เตรียมแผนการสอนและสื่อการเรียนการสอน</li>
+                                <li>ประเมินผลการเรียนของนักเรียน</li>
+                                <li>ให้คำปรึกษาด้านการเรียนแก่นักเรียน</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            english: {
+                title: '📝 ครูภาษาอังกฤษ',
+                content: `
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="text-lg font-semibold text-blue-600 mb-2">คุณสมบัติที่ต้องการ:</h3>
+                            <ul class="list-disc list-inside space-y-1 text-gray-700">
+                                <li>จบปริญญาตรี สาขาภาษาอังกฤษ หรือสาขาที่เกี่ยวข้อง</li>
+                                <li>TOEIC 600+ หรือ IELTS 5.5+ หรือเทียบเท่า</li>
+                                <li>มีประสบการณ์สอนภาษาอังกฤษ</li>
+                                <li>ออกเสียงชัดเจน สื่อสารภาษาอังกฤษได้คล่อง</li>
+                                <li>มีความคิดสร้างสรรค์ในการสอน</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-blue-600 mb-2">หน้าที่ความรับผิดชอบ:</h3>
+                            <ul class="list-disc list-inside space-y-1 text-gray-700">
+                                <li>สอนภาษาอังกฤษทั้ง 4 ทักษะ</li>
+                                <li>เตรียมกิจกรรมการเรียนการสอนที่หลากหลาย</li>
+                                <li>ช่วยเหลือนักเรียนในการเตรียมสอบ</li>
+                                <li>สร้างบรรยากาศการเรียนรู้ที่สนุกสนาน</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            biology: {
+                title: '🧬 ครูชีววิทยา',
+                content: `
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="text-lg font-semibold text-blue-600 mb-2">คุณสมบัติที่ต้องการ:</h3>
+                            <ul class="list-disc list-inside space-y-1 text-gray-700">
+                                <li>จบปริญญาตรี สาขาชีววิทยา วิทยาศาสตร์ชีวภาพ หรือสาขาที่เกี่ยวข้อง</li>
+                                <li>มีความรู้ด้านชีววิทยาในระดับลึก</li>
+                                <li>มีประสบการณ์สอนวิทยาศาสตร์</li>
+                                <li>สามารถอธิบายเนื้อหาซับซ้อนให้เข้าใจง่าย</li>
+                                <li>มีความสนใจในการทดลองและการวิจัย</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-blue-600 mb-2">หน้าที่ความรับผิดชอบ:</h3>
+                            <ul class="list-disc list-inside space-y-1 text-gray-700">
+                                <li>สอนชีววิทยาระดับมัธยมปลาย</li>
+                                <li>จัดกิจกรรมการทดลองและสาธิต</li>
+                                <li>เตรียมนักเรียนสำหรับการสอบเข้ามหาวิทยาลัย</li>
+                                <li>ติดตามความก้าวหน้าของนักเรียน</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        function showMessage(icon, message) {
+            const modal = document.getElementById('messageModal');
+            document.getElementById('messageIcon').innerHTML = icon;
+            document.getElementById('messageText').textContent = message;
+            modal.classList.add('active');
+        }
+
+        function showJobDetails(jobType) {
+            const modal = document.getElementById('jobModal');
+            const title = document.getElementById('modalTitle');
+            const content = document.getElementById('modalContent');
+            
+            title.textContent = jobDetails[jobType].title;
+            content.innerHTML = jobDetails[jobType].content;
+            modal.classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function showApplicationForm() {
+            closeModal('jobModal');
+            document.getElementById('applicationModal').classList.add('active');
+        }
+        
+        // File handling functions
+        function handleFileSelect(input) {
+            const file = input.files[0];
+            const maxSize = 5 * 1024 * 1024; // 5MB in bytes
+            
+            if (file) {
+                // Check file size
+                if (file.size > maxSize) {
+                    showMessage('⚠️', 'ไฟล์มีขนาดใหญ่เกินไป!\nกรุณาเลือกไฟล์ที่มีขนาดไม่เกิน 5MB');
+                    input.value = '';
+                    return;
+                }
+                
+                // Check file type
+                const allowedTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+                if (!allowedTypes.includes(file.type)) {
+                    showMessage('⚠️', 'รูปแบบไฟล์ไม่ถูกต้อง!\nกรุณาเลือกไฟล์ PDF, DOC หรือ DOCX เท่านั้น');
+                    input.value = '';
+                    return;
+                }
+                
+                // Show file info
+                document.getElementById('fileUploadContent').classList.add('hidden');
+                document.getElementById('fileInfo').classList.remove('hidden');
+                document.getElementById('fileName').textContent = file.name + ' (' + formatFileSize(file.size) + ')';
+            }
+        }
+        
+        function removeFile() {
+            document.getElementById('resumeFile').value = '';
+            document.getElementById('fileUploadContent').classList.remove('hidden');
+            document.getElementById('fileInfo').classList.add('hidden');
+        }
+        
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // Handle form submission
+        document.getElementById('applicationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const resumeFile = document.getElementById('resumeFile').files[0];
+            if (!resumeFile) {
+                showMessage('⚠️', 'กรุณาแนบไฟล์ Resume/CV ของคุณ');
+                return;
+            }
+            
+            // Show success message with file confirmation
+            showMessage('🎉', `ขอบคุณสำหรับการสมัครงาน!\n\n✅ ได้รับไฟล์ Resume: ${resumeFile.name}\n\nเราจะติดต่อกลับภายใน 3-5 วันทำการ\nโปรดตรวจสอบอีเมลและโทรศัพท์ของคุณ`);
+            
+            // Reset form and close modal
+            this.reset();
+            removeFile();
+            closeModal('applicationModal');
+        });
+
+        // Close modals when clicking outside
+        document.getElementById('jobModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal('jobModal');
+            }
+        });
+
+        document.getElementById('applicationModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal('applicationModal');
+            }
+        });
+        
+        document.getElementById('messageModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal('messageModal');
+            }
+        });
+
+        // Performance optimization - Lazy load animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add smooth scrolling behavior
+            document.documentElement.style.scrollBehavior = 'smooth';
+            
+            // Initialize any additional features here
+            console.log('LNC Job Posting Page Loaded Successfully');
+        });
+    </script>
+</body>
+</html>
